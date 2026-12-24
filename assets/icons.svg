@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M4.5 2h15A2.5 2.5 0 0 1 22 4.5v15a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 19.5v-15A2.5 2.5 0 0 1 4.5 2Zm1.1 7.6v8.9h2.9V9.6H5.6Zm1.45-4.4a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM10.3 9.6v8.9h2.9v-4.6c0-1.3.6-2.1 1.75-2.1 1.1 0 1.65.8 1.65 2.1v4.6h2.9v-5.2c0-2.6-1.4-3.9-3.4-3.9-1.45 0-2.4.7-2.95 1.55V9.6h-2.85Z"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M2 2h6.18l5.18 7.15L19.56 2H22l-7.51 8.68L22.55 22h-6.19l-5.63-7.76L4 22H1.55l8.04-9.3L2 2Zm3.26 1.66 11.9 16.68h2.15L7.42 3.66H5.26Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14.1A9 9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="m14.5 9.5-5 5m6.5-2 2.8-2.8a4.6 4.6 0 0 0-6.5-6.5L9.5 6m-1.5 5.5-2.8 2.8a4.6 4.6 0 0 0 6.5 6.5l2.8-2.8"/></symbol>
+</svg>

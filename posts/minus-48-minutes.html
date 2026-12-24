@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0f16">
+  <title>The job that took −48 minutes — Meshaal</title>
+  <meta name="description" content="An interactive example of how a time change can make events look out of order.">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script defer src="../assets/site.js"></script>
+  <script defer src="../assets/scene.js"></script>
+</head>
+<body id="top" class="reader">
+  <div class="reading-progress" aria-hidden="true"></div>
+  <a href="#main" class="skip">Skip to content</a>
+  <div class="scenery" aria-hidden="true"><canvas></canvas></div>
+  <header class="topbar glass">
+    <nav aria-label="Main">
+      <a href="../#home">Home</a>
+      <a href="../#blog" aria-current="location">Blog</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <button id="theme" type="button" aria-label="Switch theme" hidden>
+      <svg class="sun" aria-hidden="true"><use href="../assets/icons.svg#sun"/></svg>
+      <svg class="moon" aria-hidden="true"><use href="../assets/icons.svg#moon"/></svg>
+    </button>
+    <button id="motion" type="button" aria-label="Pause background" hidden>
+      <svg aria-hidden="true" viewBox="0 0 20 20"><path class="pause" d="M7.5 5.5v9m5-9v9"/><path class="play" d="M7 5v10l8-5Z"/></svg>
+    </button>
+  </header>
+
+  <aside class="chapters glass" hidden>
+    <button type="button" aria-expanded="true" aria-controls="chapter-list">
+      <span>Chapters</span>
+      <svg aria-hidden="true"><use href="../assets/icons.svg#chevron"/></svg>
+    </button>
+    <nav id="chapter-list" aria-label="Chapters"></nav>
+  </aside>
+
+  <main class="post sheet glass" id="main">
+    <div class="post-tools">
+      <a href="../#blog"><svg class="left"><use href="../assets/icons.svg#arrow"/></svg> Back to blog</a>
+      <button id="copy" type="button" hidden><svg><use href="../assets/icons.svg#link"/></svg> <span aria-live="polite">Copy link</span></button>
+    </div>
+    <article>
+      <header>
+        <p class="byline">Example post <span>2 min read</span></p>
+        <h1>The job that took <span>−48</span> minutes</h1>
+        <p>A job starts at 01:53 and finishes at 01:05. The two lines are in the right order. So why does the subtraction give us a negative number?</p>
+      </header>
+      <section aria-labelledby="clocks">
+        <h2 id="clocks">When the clock repeats an hour</h2>
+        <p>Imagine a worker that writes a line when it starts a job and another when it finishes. It records the date and time the way they appear on the office clock. On most days that looks perfectly reasonable.</p>
+        <p>On this particular night, the clock reaches 02:00 and goes back to 01:00 as daylight saving time ends. The job starts in the first 1 a.m. hour and finishes in the second.</p>
+        <figure class="clock-demo">
+          <div class="time-selector" role="group" aria-label="Show timestamps in" hidden>
+            <button aria-pressed="true" type="button">Local time</button>
+            <button aria-pressed="false" type="button">With offset</button>
+            <button aria-pressed="false" type="button">UTC</button>
+          </div>
+          <div class="readings" aria-live="polite" aria-atomic="true">
+            <dl>
+              <div><dt>Started</dt><dd data-reading>01:53</dd></div>
+              <div><dt>Finished</dt><dd data-reading>01:05</dd></div>
+              <div><dt>Difference</dt><dd data-reading>−48 min</dd></div>
+            </dl>
+            <p data-reading>The clock appears to go backward.</p>
+          </div>
+        </figure>
+        <p>We can count the minutes without any time zone arithmetic. Seven minutes pass before the clock rolls back. Another five pass after it resets. The job ran for <strong>12 minutes</strong>.</p>
+      </section>
+      <section aria-labelledby="offset">
+        <h2 id="offset">The detail that got lost</h2>
+        <p>The first timestamp is four hours behind UTC. The second is five hours behind. Keep those offsets and we get two unambiguous times on the same day, 05:53 UTC and 06:05 UTC.</p>
+        <p>Without that extra information, we can’t reconstruct the duration from the original two lines alone. We had to know how the clock changed. A date by itself wouldn’t have helped. Both events happened on the same date.</p>
+      </section>
+      <section aria-labelledby="record">
+        <h2 id="record">What I’d record</h2>
+        <p>For a timeline, I’d write each event in UTC and convert it to local time when someone reads it. That keeps events easy to compare across machines in different places.</p>
+        <p>For the duration of a single job, I’d measure elapsed time with a monotonic clock and store that number alongside the finish event. Then a reader can answer “How long did it take?” without having to know anything about the office clock.</p>
+      </section>
+    </article>
+      <footer><a href="#top">Back to top <svg class="up" aria-hidden="true"><use href="../assets/icons.svg#arrow"/></svg></a></footer>
+  </main>
+</body>
+</html>
