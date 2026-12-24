@@ -1,10 +1,11 @@
-// Flowing glass ridges, blue by day and black by night. A wave follows the scroll
-// on the home page.
+// Flowing glass ridges, blue by day and black by night. A wave follows the scroll,
+// and the blog panel shows a live mirror image in light mode.
 (() => {
   const root = document.documentElement;
   const scenery = document.querySelector('.scenery');
   const canvas = scenery.querySelector('canvas');
-  const home = document.querySelector('.hero');
+  const sheet = document.querySelector('.sheet');
+  const mirror = document.querySelector('.mirror canvas');
   const toggle = document.querySelector('#motion');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const gl = canvas.getContext('webgl', {alpha:false, depth:false, antialias:false, powerPreference:'low-power'});
@@ -122,11 +123,15 @@
   const at = name => gl.getUniformLocation(program, name);
   const uTime = at('time'), uPointer = at('pointer'), uDark = at('dark'), uTide = at('tide'), uNarrow = at('narrow');
 
+  // Keep this canvas transparent. When it was opaque, Chrome could treat the area as
+  // covered and skip repainting behind it, leaving trails while scrolling.
+  const reflection = mirror?.getContext('2d');
   let frame, previous, time = 0, lost = false;
   let x = 0, y = 0, toX = 0, toY = 0;
+  let sheetVisible = false;
   let tide = 0;
   const scrolled = () => {
-    if (!home) return 0; // posts keep a still backdrop while reading
+    if (!mirror) return 0; // posts keep a still backdrop while reading
     const t = Math.min(1, Math.max(0, scrollY/(innerHeight*.85)));
     return t*t*(3-2*t);
   };
@@ -140,6 +145,13 @@
     gl.uniform1f(uTime, time);
     gl.uniform2f(uPointer, x, y);
     gl.uniform1f(uDark, root.dataset.theme === 'dark' ? 1 : 0);
+    if (reflection && root.dataset.theme !== 'dark' && (sheetVisible || stopped)) {
+      // The mirror shows the ridges without the wave, which would cut across the text.
+      gl.uniform1f(uTide, 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      reflection.setTransform(-1,0,0,1,mirror.width,0);
+      reflection.drawImage(canvas, 0, 0, mirror.width, mirror.height);
+    }
     gl.uniform1f(uTide, tide);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
@@ -171,11 +183,18 @@
     canvas.height = Math.round(h*ratio);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform1f(uNarrow, Math.max(0, Math.min(1, (1.04-w/h)*2)));
+    const scale = Math.min(devicePixelRatio, 1.5);
+    if (mirror) mirror.width = Math.max(1, Math.round(mirror.clientWidth*scale));
+    if (mirror) mirror.height = Math.max(1, Math.round(mirror.clientHeight*scale));
     draw();
   }
 
-  new ResizeObserver(resize).observe(scenery);
-  new MutationObserver(draw).observe(root, {attributeFilter:['data-theme']});
+  const sizes = new ResizeObserver(resize);
+  sizes.observe(scenery);
+  if (mirror) sizes.observe(sheet);
+  new IntersectionObserver(([entry]) => { sheetVisible = entry.isIntersecting; }).observe(sheet);
+  // The mirror is hidden, so has no size, until light mode is on.
+  new MutationObserver(resize).observe(root, {attributeFilter:['data-theme']});
   addEventListener('scroll', () => {
     if (stopped) { tide = scrolled(); draw(); }
   }, {passive:true});
@@ -190,6 +209,9 @@
     if (event.pointerType !== 'mouse') return;
     toX = event.clientX/innerWidth - .5;
     toY = event.clientY/innerHeight - .5;
+    const box = sheet.getBoundingClientRect();
+    sheet.style.setProperty('--glint-x', event.clientX - box.left + 'px');
+    sheet.style.setProperty('--glint-y', event.clientY - box.top + 'px');
   }, {passive:true});
   canvas.addEventListener('webglcontextlost', () => {
     lost = true;
