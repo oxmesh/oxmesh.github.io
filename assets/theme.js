@@ -1,4 +1,4 @@
-// Dark is the default, set on <html>. Only a saved choice of light changes it.
+// Light is the default, set on <html>. Only a saved choice of dark changes it.
 try {
-  if (localStorage.getItem('mesh-theme') === 'light') document.documentElement.dataset.theme = 'light';
-} catch { /* Stay dark if storage is disabled. */ }
+  if (localStorage.getItem('mesh-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+} catch { /* Stay light if storage is disabled. */ }
