@@ -17,6 +17,25 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: Naskh;
+  src: url("naskh-arabic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plex Arabic";
+  src: url("plex-arabic.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plex Arabic";
+  src: url("plex-arabic-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --ink: #15171b;
@@ -32,7 +51,7 @@
   --selected: rgba(235,243,251,.68);
   --shade: rgba(20,34,58,.14);
   --hover: rgba(255,255,255,.22);
-  --serif: Newsreader, Georgia, serif;
+  --serif: Newsreader, Naskh, Georgia, serif;
   --pad: clamp(30px,6vw,82px);
   --sheet-top: clamp(98px,13svh,155px);
 }
@@ -62,7 +81,7 @@ html {
 }
 body {
   color:var(--ink);
-  font:400 16px/1.55 Geist,Arial,sans-serif;
+  font:400 16px/1.55 Geist,"Plex Arabic",Arial,sans-serif;
   margin:0;
 }
 h1,h2,h3,p,figure {margin:0}
@@ -106,8 +125,8 @@ svg {flex:none;display:block;width:20px;height:20px;fill:none;stroke:currentColo
   position:fixed;
   z-index:5;
   top:clamp(20px,3.8svh,44px);
-  left:50%;
-  transform:translateX(-50%);
+  inset-inline:0;
+  margin-inline:auto;
   border-radius:100px;
   padding:6px;
   width:max-content;
@@ -127,8 +146,8 @@ svg {flex:none;display:block;width:20px;height:20px;fill:none;stroke:currentColo
   background:var(--selected);
   box-shadow:inset 0 1px 1px var(--reflection),0 1px 5px var(--shade);
 }
-#theme {width:38px;position:relative;margin:0 2px 0 13px}
-#theme::before {content:"";position:absolute;left:-7px;height:16px;width:1px;background:var(--line)}
+#theme {width:38px;position:relative;margin-block:0;margin-inline:13px 2px}
+#theme::before {content:"";position:absolute;inset-inline-start:-7px;height:16px;width:1px;background:var(--line)}
 #theme svg {width:18px;height:18px;stroke-width:1.8}
 .sun,[data-theme=dark] .moon {display:none}
 [data-theme=dark] .sun {display:block}
@@ -142,7 +161,6 @@ svg {flex:none;display:block;width:20px;height:20px;fill:none;stroke:currentColo
 .hero {
   height:max(540px,100svh);
   position:relative;
-  isolation:isolate;
   text-align:center;
 }
 .identity {
@@ -171,20 +189,21 @@ h1,h2 {font-family:var(--serif);font-weight:395;letter-spacing:-.032em;text-wrap
 }
 .socials {display:flex;align-items:center;justify-content:center;gap:6px;margin-top:20px}
 .socials a,.scroll {display:grid;place-items:center;width:42px;height:42px;border-radius:50%}
+.scroll {width:56px;height:56px}
 .socials a:hover {background:var(--hover);transform:translateY(-2px)}
 .socials a:first-child svg {width:22px;height:22px}
 .scroll {
   position:absolute;
   bottom:clamp(20px,4svh,46px);
-  left:calc(50% - 21px);
+  left:calc(50% - 28px);
   background:var(--lens);
   border:1px solid var(--edge);
   box-shadow:inset 0 1px 1px var(--reflection),0 3px 12px var(--shade);
   -webkit-backdrop-filter:blur(12px);
   backdrop-filter:blur(12px);
 }
-.scroll svg {transform:rotate(90deg);width:20px;height:20px;stroke-width:1.7}
-.scroll:hover {transform:translateY(4px)}
+.scroll>svg:not(.lg-defs) {transform:rotate(90deg);width:20px;height:20px;stroke-width:1.7;transition:translate .25s}
+.scroll:hover>svg:not(.lg-defs) {translate:0 3px}
 
 @media(prefers-reduced-motion:no-preference) {
   .identity>* {animation:arrive 1s cubic-bezier(.2,.7,.2,1) backwards}
@@ -204,38 +223,8 @@ h1,h2 {font-family:var(--serif);font-weight:395;letter-spacing:-.032em;text-wrap
   -webkit-backdrop-filter:blur(24px) saturate(130%);
   backdrop-filter:blur(24px) saturate(130%);
 }
-.sheet {position:relative;isolation:isolate}
-/* By day the blog panel is a prism: clear glass, the scene softly blurred behind it,
-   and white light splitting into color along the cut edges. */
-:root:not([data-theme=dark]) .sheet:not(.post) {
-  border:0;
-  background-color:rgba(220,231,246,.5);
-  background-image:
-    linear-gradient(116deg,transparent 50%,rgba(255,190,200,.025) 60%,rgba(170,225,255,.035) 74%,transparent 90%),
-    linear-gradient(116deg,rgba(255,255,255,.3),rgba(255,255,255,.06) 32%,transparent 50%,rgba(255,255,255,.16));
-  box-shadow:0 1px 2px rgba(24,44,78,.16),0 26px 70px -24px rgba(24,44,78,.5);
-  -webkit-backdrop-filter:blur(7px) saturate(125%) brightness(1.08);
-  backdrop-filter:blur(7px) saturate(125%) brightness(1.08);
-}
-:root:not([data-theme=dark]) .sheet:not(.post)::before,
-:root:not([data-theme=dark]) .sheet:not(.post)::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  border-radius:inherit;
-  pointer-events:none;
-  -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
-  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
-}
-:root:not([data-theme=dark]) .sheet:not(.post)::before {
-  padding:10px;
-  background:conic-gradient(from 310deg,rgba(255,255,255,.7),rgba(196,232,255,.36) 7%,rgba(208,202,255,.26) 13%,rgba(255,255,255,.18) 21%,rgba(255,212,226,.24) 30%,rgba(255,238,208,.26) 36%,rgba(255,255,255,.5) 43%,rgba(204,246,232,.22) 51%,rgba(188,224,255,.3) 58%,rgba(255,255,255,.64) 65%,rgba(214,206,255,.24) 74%,rgba(255,218,230,.22) 82%,rgba(255,243,218,.24) 89%,rgba(255,255,255,.7));
-}
-:root:not([data-theme=dark]) .sheet:not(.post)::after {
-  padding:1.5px;
-  background:conic-gradient(from 300deg,#fff,#dcf4ff 9%,#e6e0ff 16%,rgba(255,255,255,.6) 25%,#ffe3ec 35%,#fff2d9 42%,#fff 50%,#dcf8ee 58%,#daf0ff 66%,#fff 75%,#e9e3ff 84%,#ffe8ee 92%,#fff);
-}
-:root:not([data-theme=dark]) .sheet:not(.post) footer {color:var(--ink);font-weight:475}
+.sheet {position:relative}
+.sheet:not(.post) {border-radius:58px}
 .sheet>section {padding-block:clamp(58px,8svh,100px)}
 #blog {min-height:37svh;padding-bottom:var(--sheet-top)}
 #contact {border-top:1px solid var(--line);min-height:39svh;display:flex;flex-direction:column;justify-content:center}
@@ -243,7 +232,7 @@ h1,h2 {font-family:var(--serif);font-weight:395;letter-spacing:-.032em;text-wrap
 .intro {margin-top:14px;font-size:clamp(17px,1.5vw,19px);letter-spacing:-.018em;color:var(--text)}
 .entry {display:flex;justify-content:space-between;gap:22px;align-items:center;margin-top:36px}
 .byline,footer {font-size:14px;color:var(--muted)}
-.byline span::before {content:"·";margin:0 9px 0 6px}
+.byline span::before {content:"·";margin-inline:6px 9px}
 .entry h3 {font-size:clamp(23px,2.2vw,30px);font-weight:485;line-height:1.3;letter-spacing:-.032em;margin:9px 0}
 .entry p:last-child {color:var(--text);line-height:1.6;letter-spacing:-.01em}
 .entry img {flex:none;width:104px;height:104px;border-radius:18px;box-shadow:0 0 0 1px var(--edge),0 8px 24px -10px rgba(0,0,0,.5)}
@@ -264,6 +253,66 @@ h1,h2 {font-family:var(--serif);font-weight:395;letter-spacing:-.032em;text-wrap
 .profiles svg,footer svg {width:16px;height:16px}
 footer {padding-block:30px;border-top:1px solid var(--line)}
 
+/* Language switch */
+:root:not([lang=ar]) body [lang=ar]:not(button),:root[lang=ar] body [lang=en]:not(button,.topbar) {display:none}
+.language {
+  position:fixed;
+  z-index:5;
+  left:4vw;
+  bottom:20px;
+  display:flex;
+  direction:ltr;
+  gap:2px;
+  padding:5px;
+  border-radius:100px;
+}
+.language button {width:40px;height:40px;border-radius:50%;font-size:13px;font-weight:550;line-height:1}
+.language button[lang=ar] {font-size:18px;padding-bottom:5px}
+.language button:hover {background:var(--hover)}
+.language button[aria-pressed=true] {background:var(--selected);box-shadow:inset 0 1px 1px var(--reflection),0 1px 5px var(--shade)}
+/* With room at the side it sits right under the chapters, open or closed. */
+@media(min-width:1100px) {
+  .reader .language {
+    bottom:auto;
+    left:calc(var(--left) + var(--width) + 18px);
+    top:var(--under-chapters);
+    width:220px;
+  }
+  .reader .language button {flex:1;border-radius:30px}
+}
+
+/* Arabic: joined letters need normal spacing and taller lines, and arrows turn around. */
+[lang=ar] body :not(.topbar,.topbar *) {letter-spacing:0!important}
+[lang=ar] .topbar {direction:ltr}
+[lang=ar] .sheet h2 {line-height:1.4}
+[lang=ar] .post h1 {font-size:clamp(38px,5.2vw,72px);line-height:1.4}
+[lang=ar] .post article p:not(.byline) {line-height:1.95}
+[lang=ar] .left {transform:none}
+[lang=ar] .reading-progress {transform-origin:right}
+
+/* Liquid glass: the script adds these layers and bends the page behind them */
+.lg-host.lg-host {border:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.lg-host {--lg-tint:rgba(214,226,240,.6);--lg-shadow:rgb(24,44,78);--lg-caustic-o:0}
+.lg-cover {--lg-underlay:0;--lg-spec:.38}
+[data-theme=dark] :is(.lg-host,.lg-cover) {--lg-dark:1}
+[data-theme=dark] .lg-host {--lg-tint:rgba(15,18,25,.64)}
+[data-theme=dark] .lg-cover {--lg-spec:.46}
+/* The panel is clear at its rim and tinted only behind the text. */
+.lg-host.sheet {--lg-tint:transparent;--lg-s:1.7;--lg-shadow-o:0;box-shadow:0 2px 5px rgba(24,44,78,.1),0 30px 70px -26px rgba(24,44,78,.5)}
+.lg-host.sheet+.lg-cover {--lg-s:1.7}
+.sheet .lg-pane::after {
+  content:"";
+  position:absolute;
+  inset:30px;
+  border-radius:34px;
+  background:rgba(214,226,241,.62);
+  filter:blur(13px);
+}
+[data-theme=dark] .sheet .lg-pane::after {background:rgba(13,16,23,.72)}
+.lg-host.scroll {--lg-tint:rgba(255,255,255,.05);--lg-shadow-o:.2}
+[data-theme=dark] .lg-host.scroll {--lg-tint:transparent}
+.scroll.away,.scroll.away+.lg-cover {visibility:hidden}
+
 /* Article */
 .reading-progress {position:fixed;inset:0 0 auto;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;z-index:6}
 .reader {
@@ -280,7 +329,7 @@ footer {padding-block:30px;border-top:1px solid var(--line)}
   backdrop-filter:blur(18px);
 }
 [data-theme=dark] .reader .scenery::after {background:rgba(14,16,22,.62)}
-.post {width:var(--width);margin:calc(var(--sheet-top) + 10px) 0 60px var(--left);padding-top:44px}
+.post {width:var(--width);margin:calc(var(--sheet-top) + 10px) auto 60px var(--left);padding-top:44px}
 .chapters {
   position:fixed;
   z-index:4;
@@ -298,7 +347,7 @@ footer {padding-block:30px;border-top:1px solid var(--line)}
 .chapters button:hover,.chapters a:hover {background:var(--hover)}
 .chapters button svg {width:17px;height:17px;transform:rotate(90deg);transition:transform .3s}
 .chapters button[aria-expanded=true] svg {transform:rotate(-90deg)}
-.chapters nav {display:grid;gap:2px;padding-top:4px;max-height:60svh;overflow-y:auto}
+.chapters nav {display:grid;gap:2px;padding-top:4px;max-height:52svh;overflow-y:auto}
 .chapters a {padding:9px 14px;border-radius:16px;font-size:14px;line-height:1.4;color:var(--text)}
 .chapters a[aria-current] {color:var(--ink);background:var(--selected);box-shadow:inset 0 1px 1px var(--reflection)}
 @media(min-width:1100px) {
@@ -309,7 +358,7 @@ footer {padding-block:30px;border-top:1px solid var(--line)}
 }
 @media(max-width:1099.9px) {
   .chapters {top:auto;left:auto;right:4vw;bottom:20px;width:auto;background-color:var(--sheet);display:flex;flex-direction:column-reverse}
-  .chapters nav {width:min(260px,80vw);padding:0 0 4px}
+  .chapters nav {width:min(240px,92vw - 120px);padding:0 0 4px}
   .chapters button {gap:10px}
   .chapters button svg {transform:rotate(-90deg)}
   .chapters button[aria-expanded=true] svg {transform:rotate(90deg)}
@@ -334,7 +383,7 @@ footer {padding-block:30px;border-top:1px solid var(--line)}
 .readings dl {margin:0}
 .readings dl div {display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:15px 4px}
 .readings dl div:last-child {font-weight:550}
-.readings dd {font:500 16px/1.5 Plex,monospace;margin:0}
+.readings dd {font:500 16px/1.5 Plex,"Plex Arabic",monospace;margin:0}
 .post article .readings p[data-reading] {font-size:15px;margin-top:18px;padding-inline:4px;line-height:1.5}
 @media (max-aspect-ratio: 6/5) {
   .identity h1 {font-size:clamp(78px,14vw,144px)}
@@ -353,11 +402,13 @@ footer {padding-block:30px;border-top:1px solid var(--line)}
   .socials a:first-child svg {width:21px;height:21px}
   .socials a:last-child svg {width:19px;height:19px}
   .sheet {border-radius:24px;width:92vw}
+  .sheet:not(.post) {border-radius:40px}
+  .sheet .lg-pane::after {inset:16px;border-radius:28px;filter:blur(8px)}
   .sheet>section {padding-block:48px}
   .sheet h2 {font-size:38px}
   .entry {gap:16px;position:relative;margin-top:23px;align-items:flex-start}
   .entry img {width:68px;height:68px;border-radius:14px}
-  .entry svg {position:absolute;top:0;right:0;width:20px;height:20px}
+  .entry svg {position:absolute;top:0;inset-inline-end:0;width:20px;height:20px}
   .entry h3 {text-wrap:balance;margin:14px 0 10px}
   .entry p:last-child {font-size:15px}
   .byline,footer {font-size:13px}
